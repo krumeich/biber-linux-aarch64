@@ -11,7 +11,7 @@ echo "Building branch: ${BIBER_BRANCH} of ${BIBER_REPO}"
 # ldconfig: Needs to be run *after* installdeps to run tests sucessfully.
 git clone https://github.com/"${BIBER_REPO}".git
 cd biber
-git checkout "${BIBER_BRANCH}"
+git switch --detach "${BIBER_BRANCH}"
 
 perl ./Build.PL && ./Build installdeps && \
      echo "/usr/local/lib" > /etc/ld.so.conf.d/biber.conf && ldconfig && \
