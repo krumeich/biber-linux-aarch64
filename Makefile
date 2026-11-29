@@ -8,13 +8,13 @@ DOCKER_TAG ?= latest
 all: test
 
 image:
-	docker build $(CACHE_OPTION) -f Dockerfile.build --tag sbrass/biber-aarch64 .
+	docker buildx build $(CACHE_OPTION) --load -f Dockerfile.build --progress plain --tag sbrass/biber-aarch64 .
 
 $(BIBER_BINARY): 
 	docker run --rm -v $(PWD):/opt -e branch=$(BRANCH) -e repo=$(REPO) sbrass/biber-aarch64:$(DOCKER_TAG)
 
 test-image:
-	docker build $(CACHE_OPTION) -f Dockerfile.test --tag sbrass/biber-test .
+	docker buildx build $(CACHE_OPTION) --load -f Dockerfile.test --progress plain --tag sbrass/biber-test .
 
 test: $(BIBER_BINARY) test-image
 	docker run --rm -v $(PWD):/opt -e branch=$(BRANCH) -e repo=$(REPO) sbrass/biber-test
